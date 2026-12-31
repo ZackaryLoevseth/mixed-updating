@@ -1,6 +1,6 @@
 # More mutants, or fitter mutants, can lose: programs and Lean proofs
 
-Programs, recorded output and formal proofs for the paper "More mutants, or fitter mutants, can lose: the mixed Birth-death/death-Birth Moran process" by Zackary Loevseth (December 2026). The paper will be linked here as soon as it is public on Hexagon. The numbers of theorems below are the paper's.
+Programs, recorded output and formal proofs for the paper "More mutants, or fitter mutants, can lose: the mixed Birth-death/death-Birth Moran process" by Zackary Loevseth (December 2026). The paper is on Hexagon: [hexagon:2612.13448](https://hexagonmath.org/abs/2612.13448). The numbers of theorems below are the paper's.
 
 In the mixed Moran process on a graph, every step is a Birth-death step with probability λ and a death-Birth step otherwise. Mutants have fitness r ≥ 1, residents fitness 1. The model is from Brewster, Huang, Mitzenmacher and Nowak ([arXiv:2511.18252](https://arxiv.org/abs/2511.18252)). They wrote that they believe the chance of the mutants to take over grows with r and with the set of mutants they start from, and asked how long it takes until one type is left. The paper shows that for every fixed λ other than 0, 1/2 and 1 both kinds of monotonicity fail: on one graph a few more mutants, or a higher fitness, turn an almost certain win into an almost certain loss. It also shows that the time until one type is left can be exponential in the number of vertices for a whole range of r.
 
