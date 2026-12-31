@@ -1,0 +1,2 @@
+drift bound of Lemma 2.2: cases checked; smallest drift in Proposition 10.1(a), (b): (1000, 0.0, 0.0)
+largest E[T] divided by the bound N(N-1)/(8 pi_min^2): 0.5603188020770439

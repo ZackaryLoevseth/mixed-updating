@@ -1,0 +1,24 @@
+{
+ "lam": 0.013266005679448176,
+ "r": 4.0,
+ "N": 454510,
+ "layers": 119,
+ "core": [
+  10617,
+  2212,
+  461,
+  96,
+  20,
+  20
+ ],
+ "size_S": 10617,
+ "size_S2": 451701,
+ "runs": 200,
+ "S_took_over": 190,
+ "S_died_out": 10,
+ "S2_took_over": 0,
+ "S2_died_out": 200,
+ "unfinished": 0,
+ "mean_steps_over_N_S": 58.521694176145736,
+ "mean_steps_over_N_S2": 408.8325373039097
+}

@@ -1,0 +1,5 @@
+23671 style warnings in the full log (none about correctness), only the end is kept here
+warning: Mixed/Chain.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Mixed/Chain.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (18325 jobs).
+exit=0 seconds=70

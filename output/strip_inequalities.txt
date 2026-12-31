@@ -1,0 +1,34 @@
+lam : 1/50
+r : ('5/2', '3')
+types : ('16', '28', '42')
+admissible : True
+types_in_order : True
+widths_A : ['1', '1/2', '1/4', '1/8', '1/8', '1/8', '1/8', '1/8']
+widths_B : ['1', '1', '1', '1', '1', '1']
+S1 0  r=1 : (-0.5511432316599457, 'log10 of the factor per period >= 96.10')
+S1 I  r1, all c : (-0.08877586701870455, 'log10 of the factor per period >= 95.31')
+S1 II  r2, c<=c* : (-0.14990350747494857, 'log10 of the factor per period >= 121.79')
+S1 III r2, all c : (-0.09581274876421839, 'log10 of the factor per period >= 95.15')
+S2 : (-0.5511432316585883, 'log10 of the factor per period >= 68.03')
+S3 (r1,core) : 0.18264278752524263
+S3 (r2,core) : 0.42741648502906665
+S3 (r2,launcher) : 0.09521750485598983
+layers : (904, 678)
+
+lam : 99/100
+r : ('21/10', '5/2')
+types : ('12', '19', '30')
+admissible : True
+types_in_order : True
+widths_A : ['1', '1/2', '1/4', '1/8', '1/8', '1/8', '1/8', '1/8']
+widths_B : ['1', '1', '1', '1', '1', '1']
+S1 0  r=1 : (-0.005059830641437007, 'log10 of the factor per period >= 1369.60')
+S1 I  r1, all c : (-0.0008908549669099771, 'log10 of the factor per period >= 1144.04')
+S1 II  r2, c<=c* : (-0.0011940536112024906, 'log10 of the factor per period >= 1093.02')
+S1 III r2, all c : (-0.00120462404158044, 'log10 of the factor per period >= 1091.04')
+S2 : (-0.005059830641437076, 'log10 of the factor per period >= 1402.34')
+S3 (r1,core) : 0.0006918472005009212
+S3 (r2,core) : 0.0028871196831360174
+S3 (r2,launcher) : 0.00037759459486891935
+layers : (11280, 8460)
+

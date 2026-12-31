@@ -1,0 +1,321 @@
+def Mixed.toKernel.{u_1} :
+  forall {S : Type u_1} [inst._@.Mixed.Chain.2949636229._hygCtx._hyg.3 : MeasurableSpace S]
+    [inst._@.Mixed.Chain.2949636229._hygCtx._hyg.6 : DiscreteMeasurableSpace S]
+    [inst._@.Mixed.Chain.2949636229._hygCtx._hyg.9 : Countable S],
+  (S → MeasureTheory.Measure S) → ProbabilityTheory.Kernel S S :=
+  fun {S : Type u_1} [inst._@.Mixed.Chain.2949636229._hygCtx._hyg.3 : MeasurableSpace S]
+    [inst._@.Mixed.Chain.2949636229._hygCtx._hyg.6 : DiscreteMeasurableSpace S]
+    [inst._@.Mixed.Chain.2949636229._hygCtx._hyg.9 : Countable S] (κ : S → MeasureTheory.Measure S) =>
+  ProbabilityTheory.Kernel.ofFunOfCountable
+    (fun (s : S) => ite (MeasureTheory.IsProbabilityMeasure (κ s)) (κ s) (MeasureTheory.Measure.dirac s))
+
+def Mixed.chain.{u_1} :
+  forall {S : Type u_1} [inst._@.Mixed.Chain.1156864208._hygCtx._hyg.3 : MeasurableSpace S]
+    [inst._@.Mixed.Chain.1156864208._hygCtx._hyg.6 : DiscreteMeasurableSpace S]
+    [inst._@.Mixed.Chain.1156864208._hygCtx._hyg.9 : Countable S],
+  (S → MeasureTheory.Measure S) → MeasureTheory.Measure S → MeasureTheory.Measure (Nat → S) :=
+  fun {S : Type u_1} [inst._@.Mixed.Chain.1156864208._hygCtx._hyg.3 : MeasurableSpace S]
+    [inst._@.Mixed.Chain.1156864208._hygCtx._hyg.6 : DiscreteMeasurableSpace S]
+    [inst._@.Mixed.Chain.1156864208._hygCtx._hyg.9 : Countable S] (κ : S → MeasureTheory.Measure S)
+    (μ₀ : MeasureTheory.Measure S) =>
+  ProbabilityTheory.Kernel.trajMeasure μ₀
+    (fun (n : Nat) =>
+    ProbabilityTheory.Kernel.comap (Mixed.toKernel κ)
+      (fun (h : Subtype (fun (x : Nat) => Membership.mem (Finset.Iic n) x) → S) => h (Subtype.mk n _)) _)
+
+def Mixed.hitTime.{u_1} :
+  forall {S : Type u_1}, Set S → (Nat → S) → ENNReal :=
+  fun {S : Type u_1} (A : Set S) («ω» : Nat → S) =>
+  iInf
+    (fun (t : Nat) =>
+    iInf (fun (x._@.Mixed.Chain.3767045247._hygCtx._hyg.50 : Membership.mem A («ω» t)) => Nat.cast t))
+
+def Mixed.reach.{u_1} :
+  forall {S : Type u_1}, S → Set (Nat → S) :=
+  fun {S : Type u_1} (a : S) => Set.ofPred (fun («ω» : Nat → S) => Exists (fun (t : Nat) => Eq («ω» t) a))
+
+def Mixed.fitness.{u_1} :
+  forall {V : Type u_1} [inst._@.Mixed.Model.3520516865._hygCtx._hyg.6 : DecidableEq V],
+  Real → Finset V → V → ENNReal :=
+  fun {V : Type u_1} [inst._@.Mixed.Model.3520516865._hygCtx._hyg.6 : DecidableEq V] (r : Real) (X : Finset V)
+    (u : V) =>
+  ite (Membership.mem X u) (ENNReal.ofReal r) (OfNat.ofNat 1)
+
+def Mixed.replace.{u_1} :
+  forall {V : Type u_1} [inst._@.Mixed.Model.3749943694._hygCtx._hyg.6 : DecidableEq V],
+  Finset V → V → V → Finset V :=
+  fun {V : Type u_1} [inst._@.Mixed.Model.3749943694._hygCtx._hyg.6 : DecidableEq V] (X : Finset V) (u v : V) =>
+  ite (Membership.mem X u) (Insert.insert v X) (Finset.erase X v)
+
+def Mixed.birthDeath.{u_1} :
+  forall {V : Type u_1} [inst._@.Mixed.Model.4115945185._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Mixed.Model.4115945185._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.Mixed.Model.4115945185._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  Real → Finset V → MeasureTheory.Measure (Finset V) :=
+  fun {V : Type u_1} [inst._@.Mixed.Model.4115945185._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Mixed.Model.4115945185._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.Mixed.Model.4115945185._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)] (r : Real) (X : Finset V) =>
+  Finset.sum Finset.univ
+    (fun (u : V) =>
+    Finset.sum (SimpleGraph.neighborFinset G u)
+      (fun (v : V) =>
+      HSMul.hSMul
+        (HMul.hMul (HDiv.hDiv (Mixed.fitness r X u) (Finset.sum Finset.univ (fun (w : V) => Mixed.fitness r X w)))
+          (Inv.inv (Nat.cast (SimpleGraph.degree G u)))) (MeasureTheory.Measure.dirac (Mixed.replace X u v))))
+
+def Mixed.deathBirth.{u_1} :
+  forall {V : Type u_1} [inst._@.Mixed.Model.4115945185._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Mixed.Model.4115945185._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.Mixed.Model.4115945185._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  Real → Finset V → MeasureTheory.Measure (Finset V) :=
+  fun {V : Type u_1} [inst._@.Mixed.Model.1098802593._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Mixed.Model.1098802593._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.Mixed.Model.1098802593._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)] (r : Real) (X : Finset V) =>
+  Finset.sum Finset.univ
+    (fun (v : V) =>
+    Finset.sum (SimpleGraph.neighborFinset G v)
+      (fun (u : V) =>
+      HSMul.hSMul
+        (HMul.hMul (Inv.inv (Nat.cast (Fintype.card V)))
+          (HDiv.hDiv (Mixed.fitness r X u)
+            (Finset.sum (SimpleGraph.neighborFinset G v) (fun (w : V) => Mixed.fitness r X w))))
+        (MeasureTheory.Measure.dirac (Mixed.replace X u v))))
+
+def Mixed.step.{u_1} :
+  forall {V : Type u_1} [inst._@.Mixed.Model.2479753423._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Mixed.Model.2479753423._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.Mixed.Model.2479753423._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  Real → Real → Finset V → MeasureTheory.Measure (Finset V) :=
+  fun {V : Type u_1} [inst._@.Mixed.Model.2479753423._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Mixed.Model.2479753423._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.Mixed.Model.2479753423._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)] (lam r : Real) (X : Finset V) =>
+  HAdd.hAdd (HSMul.hSMul (ENNReal.ofReal lam) (Mixed.birthDeath G r X))
+    (HSMul.hSMul (ENNReal.ofReal (HSub.hSub (OfNat.ofNat 1) lam)) (Mixed.deathBirth G r X))
+
+def Mixed.absorptionTime.{u_1} :
+  forall {V : Type u_1} [inst._@.Mixed.Model.155199646._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Mixed.Model.155199646._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.Mixed.Model.155199646._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  Real → Real → Finset V → ENNReal :=
+  fun {V : Type u_1} [inst._@.Mixed.Model.155199646._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Mixed.Model.155199646._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.Mixed.Model.155199646._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)] (lam r : Real)
+    (X₀ : Finset V) =>
+  MeasureTheory.lintegral (Mixed.chain (Mixed.step G lam r) (MeasureTheory.Measure.dirac X₀))
+    (fun («ω» : Nat → Finset V) =>
+    Mixed.hitTime (Insert.insert EmptyCollection.emptyCollection (Singleton.singleton Finset.univ)) «ω»)
+
+def Mixed.fixationProb.{u_1} :
+  forall {V : Type u_1} [inst._@.Mixed.Model.155199646._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Mixed.Model.155199646._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.Mixed.Model.155199646._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  Real → Real → Finset V → ENNReal :=
+  fun {V : Type u_1} [inst._@.Mixed.Model.1894895109._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Mixed.Model.1894895109._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.Mixed.Model.1894895109._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)] (lam r : Real)
+    (X₀ : Finset V) =>
+  DFunLike.coe (Mixed.chain (Mixed.step G lam r) (MeasureTheory.Measure.dirac X₀)) (Mixed.reach Finset.univ)
+
+def Mixed.growth (a._@._internal._hyg.0 : Real) : Real :=
+  HAdd.hAdd (OfNat.ofNat 1)
+    (HDiv.hDiv
+      (HMul.hMul
+        (HMul.hMul (Max.max a._@._internal._hyg.0 (HSub.hSub (OfNat.ofNat 1) a._@._internal._hyg.0))
+          (HSub.hSub (OfNat.ofNat 1) (Max.max a._@._internal._hyg.0 (HSub.hSub (OfNat.ofNat 1) a._@._internal._hyg.0))))
+        (HSub.hSub
+          (HMul.hMul (OfNat.ofNat 2) (Max.max a._@._internal._hyg.0 (HSub.hSub (OfNat.ofNat 1) a._@._internal._hyg.0)))
+          (OfNat.ofNat 1)))
+      (HMul.hMul
+        (HMul.hMul
+          (HSub.hSub (OfNat.ofNat 4) (Max.max a._@._internal._hyg.0 (HSub.hSub (OfNat.ofNat 1) a._@._internal._hyg.0)))
+          (HSub.hSub (OfNat.ofNat 3) (Max.max a._@._internal._hyg.0 (HSub.hSub (OfNat.ofNat 1) a._@._internal._hyg.0))))
+        (HAdd.hAdd (OfNat.ofNat 1) (Max.max a._@._internal._hyg.0 (HSub.hSub (OfNat.ofNat 1) a._@._internal._hyg.0)))))
+
+def Mixed.Stationary.{u_1} :
+  forall {V : Type u_1} [inst._@.Mixed.Upper.1510331075._hygCtx._hyg.3 : Fintype V] (G : SimpleGraph V)
+    [inst._@.Mixed.Upper.1510331075._hygCtx._hyg.24 : DecidableRel (SimpleGraph.Adj G)],
+  Real → (V → Real) → Prop :=
+  fun {V : Type u_1} [inst._@.Mixed.Upper.1510331075._hygCtx._hyg.3 : Fintype V] (G : SimpleGraph V)
+    [inst._@.Mixed.Upper.1510331075._hygCtx._hyg.24 : DecidableRel (SimpleGraph.Adj G)] (lam : Real) (w : V → Real) =>
+  forall (f : V → Real),
+  Eq (Finset.sum Finset.univ (fun (x : V) => HMul.hMul (w x) (DFunLike.coe (Mixed.line G lam) f x)))
+    (Finset.sum Finset.univ (fun (x : V) => HMul.hMul (w x) (f x)))
+
+theorem Mixed.exponential_absorption :
+  forall {lam : Real},
+  LT.lt (OfNat.ofNat 0) lam → LT.lt lam (OfNat.ofNat 1) → Ne lam (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) →
+  (forall {N : Nat},
+  LE.le (OfNat.ofNat 17) N → Exists
+    (fun (G : SimpleGraph (Fin N)) =>
+    Exists
+      (fun (x._@.Mixed.Cater.1118380125._hygCtx._hyg.50 : DecidableRel (SimpleGraph.Adj G)) =>
+      And (SimpleGraph.IsTree G)
+        (And (forall (v : Fin N), LE.le (SimpleGraph.degree G v) (OfNat.ofNat 4))
+          (And
+            (Exists
+              (fun (X₀ : Finset (Fin N)) =>
+              LE.le
+                (ENNReal.ofReal
+                  (HMul.hMul (HDiv.hDiv (Nat.cast N) (OfNat.ofNat 2))
+                    (HPow.hPow (Mixed.growth lam) (HDiv.hDiv (HSub.hSub N (OfNat.ofNat 5)) (OfNat.ofNat 12)))))
+                (Mixed.absorptionTime G lam (OfNat.ofNat 1) X₀)))
+            (LE.le
+              (ENNReal.ofReal
+                (HDiv.hDiv (HPow.hPow (Mixed.growth lam) (HDiv.hDiv (HSub.hSub N (OfNat.ofNat 5)) (OfNat.ofNat 12)))
+                  (Nat.cast N)))
+              (HDiv.hDiv
+                (Finset.sum Finset.univ
+                  (fun (u : Fin N) => Mixed.absorptionTime G lam (OfNat.ofNat 1) (Singleton.singleton u)))
+                (Nat.cast N)))))))) :=
+  _
+
+theorem Mixed.one_lt_growth :
+  forall {lam : Real},
+  LT.lt (OfNat.ofNat 0) lam → LT.lt lam (OfNat.ofNat 1) → Ne lam (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) →
+  LT.lt (OfNat.ofNat 1) (Mixed.growth lam) :=
+  _
+
+theorem Mixed.absorptionTime_zero.{u_1} :
+  forall {V : Type u_1} [inst._@.Mixed.Upper.2200971918._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Mixed.Upper.2200971918._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Mixed.Upper.2200971918._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)]
+    [inst._@.Mixed.Upper.2200971918._hygCtx._hyg.22 : Nontrivial V],
+  SimpleGraph.Connected G → (forall (X : Finset V),
+  LE.le (Mixed.absorptionTime G (OfNat.ofNat 0) (OfNat.ofNat 1) X)
+    (ENNReal.ofReal (HDiv.hDiv (HPow.hPow (Nat.cast (Fintype.card V)) (OfNat.ofNat 6)) (OfNat.ofNat 8)))) :=
+  _
+
+theorem Mixed.absorptionTime_half.{u_1} :
+  forall {V : Type u_1} [inst._@.Mixed.Upper.721888469._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Mixed.Upper.721888469._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Mixed.Upper.721888469._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)]
+    [inst._@.Mixed.Upper.721888469._hygCtx._hyg.22 : Nontrivial V],
+  SimpleGraph.Connected G → (forall (X : Finset V),
+  LE.le (Mixed.absorptionTime G (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (OfNat.ofNat 1) X)
+    (ENNReal.ofReal (HDiv.hDiv (HPow.hPow (Nat.cast (Fintype.card V)) (OfNat.ofNat 4)) (OfNat.ofNat 8)))) :=
+  _
+
+theorem Mixed.absorptionTime_one.{u_1} :
+  forall {V : Type u_1} [inst._@.Mixed.Upper.4267733298._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Mixed.Upper.4267733298._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Mixed.Upper.4267733298._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)]
+    [inst._@.Mixed.Upper.4267733298._hygCtx._hyg.22 : Nontrivial V],
+  SimpleGraph.Connected G → (forall (X : Finset V),
+  LE.le (Mixed.absorptionTime G (OfNat.ofNat 1) (OfNat.ofNat 1) X)
+    (ENNReal.ofReal (HDiv.hDiv (HPow.hPow (Nat.cast (Fintype.card V)) (OfNat.ofNat 6)) (OfNat.ofNat 8)))) :=
+  _
+
+theorem Mixed.absorptionTime_le_exp.{u_1} :
+  forall {V : Type u_1} [inst._@.Mixed.Stationary.217940622._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Mixed.Stationary.217940622._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Mixed.Stationary.217940622._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)] {lam : Real}
+    [inst._@.Mixed.Stationary.217940622._hygCtx._hyg.17 : Nontrivial V],
+  SimpleGraph.Connected G → LE.le (OfNat.ofNat 0) lam → LE.le lam (OfNat.ofNat 1) → (forall (X : Finset V),
+  LE.le (Mixed.absorptionTime G lam (OfNat.ofNat 1) X)
+    (ENNReal.ofReal
+      (HMul.hMul (HDiv.hDiv (HPow.hPow (Nat.cast (Fintype.card V)) (OfNat.ofNat 4)) (OfNat.ofNat 8))
+        (Real.exp
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 18) (Nat.cast (Fintype.card V)))
+            (Real.exp (Neg.neg (OfNat.ofNat 1)))))))) :=
+  _
+
+theorem Mixed.absorptionTime_le_of_peak.{u_1} :
+  forall {V : Type u_1} [inst._@.Mixed.Peak.690667807._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Mixed.Peak.690667807._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Mixed.Peak.690667807._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)] {lam : Real} {w : V → Real}
+    [inst._@.Mixed.Peak.690667807._hygCtx._hyg.22 : Nontrivial V],
+  SimpleGraph.Connected G → LE.le (OfNat.ofNat 0) lam → LE.le lam (OfNat.ofNat 1) → (forall (v : V),
+    LT.lt (OfNat.ofNat 0) (w v)) →
+  Mixed.Stationary G lam w → Eq (Finset.sum Finset.univ (fun (b : V) => w b)) (OfNat.ofNat 1) → (forall {ε K :
+      Real},
+  LT.lt (OfNat.ofNat 0) ε → (forall (v : V), LE.le ε (w v)) → LE.le (OfNat.ofNat 0) K → (forall {z : V},
+  (forall (X : Finset V),
+    Finset.Nonempty X → Not (Membership.mem X z) → Exists
+      (fun (x : V) =>
+      And (Membership.mem X x)
+        (Exists
+          (fun (u : V) =>
+          And (Not (Membership.mem X u))
+            (And (SimpleGraph.Adj G u x)
+              (forall (y : V), Membership.mem X y → LE.le (w y) (HMul.hMul K (w x)))))))) →
+  (forall (X : Finset V),
+  LE.le (Mixed.absorptionTime G lam (OfNat.ofNat 1) X)
+    (ENNReal.ofReal
+      (HMul.hMul
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 4) (HPow.hPow (Nat.cast (Fintype.card V)) (OfNat.ofNat 2)))
+          (HPow.hPow (HAdd.hAdd (HMul.hMul (Nat.cast (Fintype.card V)) K) (OfNat.ofNat 1)) (OfNat.ofNat 2)))
+        (Real.log (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 1) ε)))))))) :=
+  _
+
+theorem Mixed.one_more_mutant_can_hurt :
+  forall {lam : Real},
+  LT.lt (OfNat.ofNat 0) lam → LT.lt lam (OfNat.ofNat 1) → Ne lam (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) →
+  (forall {ε : Real},
+  LT.lt (OfNat.ofNat 0) ε → Exists
+    (fun (N₀ : Nat) =>
+    forall (N : Nat),
+    GE.ge N N₀ → Exists
+      (fun (G : SimpleGraph (Fin N)) =>
+      Exists
+        (fun (x._@.Mixed.Single.1496304754._hygCtx._hyg.102 : DecidableRel (SimpleGraph.Adj G)) =>
+        And (SimpleGraph.IsTree G)
+          (And (forall (v : Fin N), LE.le (SimpleGraph.degree G v) (OfNat.ofNat 4))
+            (Exists
+              (fun (S : Finset (Fin N)) =>
+              Exists
+                (fun (v : Fin N) =>
+                Exists
+                  (fun (r : Real) =>
+                  And (Not (Membership.mem S v))
+                    (And (LT.lt (OfNat.ofNat 1) r)
+                      (And (LT.lt r (HAdd.hAdd (OfNat.ofNat 1) ε))
+                        (LT.lt (Mixed.fixationProb G lam r (Insert.insert v S))
+                          (Mixed.fixationProb G lam r S))))))))))))) :=
+  _
+
+theorem Mixed.monotone_near_one.{u_1} :
+  forall {V : Type u_1} [inst._@.Mixed.Weak.3491602441._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Mixed.Weak.3491602441._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Mixed.Weak.3491602441._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)] {lam : Real}
+    [inst._@.Mixed.Weak.3491602441._hygCtx._hyg.25 : Nontrivial V],
+  SimpleGraph.Connected G → LT.lt (OfNat.ofNat 0) lam → LE.le lam (OfNat.ofNat 1) → Exists
+    (fun (r₀ : Real) =>
+    And (LT.lt (OfNat.ofNat 1) r₀)
+      (And
+        (forall (r : Real) (S : Finset V) (v : V),
+        LE.le (OfNat.ofNat 1) r → LE.le r r₀ → Not (Membership.mem S v) → LT.lt (Mixed.fixationProb G lam r S)
+          (Mixed.fixationProb G lam r (Insert.insert v S)))
+        (forall (r r' : Real) (S : Finset V),
+        LE.le (OfNat.ofNat 1) r → LT.lt r r' → LE.le r' r₀ → Ne S EmptyCollection.emptyCollection → Ne S
+            Finset.univ →
+        LT.lt (Mixed.fixationProb G lam r S) (Mixed.fixationProb G lam r' S)))) :=
+  _
+
+theorem Mixed.step_isProbabilityMeasure.{u_1} :
+  forall {V : Type u_1} [inst._@.Mixed.Process.1580901637._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Mixed.Process.1580901637._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Mixed.Process.1580901637._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)] {lam r : Real}
+    [inst._@.Mixed.Process.1580901637._hygCtx._hyg.20 : Nonempty V],
+  (forall (u : V), LT.lt (OfNat.ofNat 0) (SimpleGraph.degree G u)) → LE.le (OfNat.ofNat 0) lam → LE.le lam
+      (OfNat.ofNat 1) →
+  LT.lt (OfNat.ofNat 0) r → (forall (X : Finset V),
+  MeasureTheory.IsProbabilityMeasure (Mixed.step G lam r X)) :=
+  _
+
+theorem Mixed.fixationProb_eq.{u_1} :
+  forall {V : Type u_1} [inst._@.Mixed.Fix.1251571072._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Mixed.Fix.1251571072._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Mixed.Fix.1251571072._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)] {lam r : Real}
+    [inst._@.Mixed.Fix.1251571072._hygCtx._hyg.20 : Nonempty V],
+  (forall (u : V), LT.lt (OfNat.ofNat 0) (SimpleGraph.degree G u)) → LE.le (OfNat.ofNat 0) lam → LE.le lam
+      (OfNat.ofNat 1) →
+  LT.lt (OfNat.ofNat 0) r → (forall (X : Finset V),
+  Eq (Mixed.fixationProb G lam r X) (ENNReal.ofReal (Mixed.fp G lam r X))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+

@@ -1,0 +1,43 @@
+{
+ "export_file_path": "/home/user/export/mixed.export",
+ "use_stdin": false,
+ "num_threads": 3,
+ "stack_size_bytes": 1073741824,
+ "permitted_axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "unpermitted_axiom_hard_error": true,
+ "nat_extension": true,
+ "string_extension": true,
+ "pp_declars": [
+  "Mixed.toKernel",
+  "Mixed.chain",
+  "Mixed.hitTime",
+  "Mixed.reach",
+  "Mixed.fitness",
+  "Mixed.replace",
+  "Mixed.birthDeath",
+  "Mixed.deathBirth",
+  "Mixed.step",
+  "Mixed.absorptionTime",
+  "Mixed.fixationProb",
+  "Mixed.growth",
+  "Mixed.Stationary",
+  "Mixed.exponential_absorption",
+  "Mixed.one_lt_growth",
+  "Mixed.absorptionTime_zero",
+  "Mixed.absorptionTime_half",
+  "Mixed.absorptionTime_one",
+  "Mixed.absorptionTime_le_exp",
+  "Mixed.absorptionTime_le_of_peak",
+  "Mixed.one_more_mutant_can_hurt",
+  "Mixed.monotone_near_one",
+  "Mixed.step_isProbabilityMeasure",
+  "Mixed.fixationProb_eq"
+ ],
+ "pp_output_path": "/home/user/export/mixed-pp.txt",
+ "pp_to_stdout": false,
+ "print_success_message": true
+}

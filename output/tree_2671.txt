@@ -1,0 +1,10 @@
+test: degrees (2, 4, 2) N 7 s 1/20 | R change 0.0439958713979, all states 0.0439958713979 | L 0.350241 >= 0.350241 (True) | B 5.98537 >= 3.65642 | g 4.73375 >= 3.12598 | bound 0.0196033 >= largest error 0.00101397
+test: degrees (3, 2, 4, 2) N 9 s 1/50 | R change 0.0535127215643, all states 0.0535127215643 | L 0.417783 >= 0.417783 (True) | B 10.4918 >= 6.09131 | g 10.0761 >= 7.02963 | bound 0.00525588 >= largest error 0.000250849
+test: degrees (2, 5, 2) N 8 s 1/50 | R change -0.280099976833, all states -0.280099976833 | L 0.605177 >= 0.605177 (True) | B 21.9616 >= 12.9258 | g 41.9456 >= 26.6365 | bound 0.0545332 >= largest error 0.00045582
+N 2671  leaves 2438  pairs of classes 83610  largest degree 35  lambda 1/7  s 1/500000000
+pi(v)        in [3.560819450151E-14, 3.560819450152E-14]
+R(S')-R(S)   in [-0.00003527530276164, -0.00003527530276163]
+B          <= 3408.761
+g          <= 7015308.58
+L_v        <= 0.0000353420624   largest mean meeting time <= 67362.3645 (clock of rate N)
+fp(S')-fp(S) in [-6.26006E-14, -7.28426E-15]

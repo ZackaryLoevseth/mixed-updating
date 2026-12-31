@@ -1,0 +1,52 @@
+n 2 graphs 1 lambdas [0.01, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.99] r [1.0, 1.01, 1.1, 1.25, 1.5, 2.0, 3.0, 5.0, 10.0] part 0 1
+  smallest gain from one more mutant (0.09499999999999997, 'A_', 'lambda', 0.99, 'r', 10.0, 'S', 2, 'v', 0)
+  smallest gain from the next r (2.4875621890685373e-05, 'A_', 'lambda', 0.01, 'r', 1.0, 1.01, 'S', 1)
+  largest error estimate 1.11e-15  differences not above twice the error estimate: 0
+n 3 graphs 2 lambdas [0.01, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.99] r [1.0, 1.01, 1.1, 1.25, 1.5, 2.0, 3.0, 5.0, 10.0] part 0 1
+  smallest gain from one more mutant (0.003261806640589282, 'BW', 'lambda', 0.99, 'r', 10.0, 'S', 3, 'v', 2)
+  smallest gain from the next r (0.0008559993507537556, 'BW', 'lambda', 0.01, 'r', 1.0, 1.01, 'S', 3)
+  largest error estimate 6.67e-15  differences not above twice the error estimate: 0
+n 4 graphs 6 lambdas [0.01, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.99] r [1.0, 1.01, 1.1, 1.25, 1.5, 2.0, 3.0, 5.0, 10.0] part 0 1
+  smallest gain from one more mutant (8.609562041606011e-05, 'CF', 'lambda', 0.99, 'r', 10.0, 'S', 7, 'v', 3)
+  smallest gain from the next r (0.0006626086776297946, 'CF', 'lambda', 0.99, 'r', 5.0, 10.0, 'S', 7)
+  largest error estimate 2.15e-14  differences not above twice the error estimate: 0
+n 5 graphs 21 lambdas [0.01, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.99] r [1.0, 1.01, 1.1, 1.25, 1.5, 2.0, 3.0, 5.0, 10.0] part 0 1
+  smallest gain from one more mutant (2.022891043895747e-06, 'D?{', 'lambda', 0.99, 'r', 10.0, 'S', 15, 'v', 4)
+  smallest gain from the next r (4.0499624738732365e-05, 'D?{', 'lambda', 0.99, 'r', 5.0, 10.0, 'S', 15)
+  largest error estimate 5.16e-14  differences not above twice the error estimate: 0
+n 6 graphs 112 lambdas [0.01, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.99] r [1.0, 1.01, 1.1, 1.25, 1.5, 2.0, 3.0, 5.0, 10.0] part 0 1
+  smallest gain from one more mutant (4.512031426262553e-08, 'E?Bw', 'lambda', 0.99, 'r', 10.0, 'S', 31, 'v', 5)
+  smallest gain from the next r (2.3100477231086103e-06, 'E?Bw', 'lambda', 0.99, 'r', 5.0, 10.0, 'S', 31)
+  largest error estimate 1.18e-13  differences not above twice the error estimate: 0
+n 7 graphs 214 lambdas [0.01, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.99] r [1.0, 1.01, 1.1, 1.25, 1.5, 2.0, 3.0, 5.0, 10.0] part 0 4
+  smallest gain from one more mutant (9.874226991613e-10, 'F??Fw', 'lambda', 0.99, 'r', 10.0, 'S', 63, 'v', 6)
+  smallest gain from the next r (1.291336527708964e-07, 'F??Fw', 'lambda', 0.99, 'r', 5.0, 10.0, 'S', 63)
+  largest error estimate 2.62e-13  differences not above twice the error estimate: 0
+n 7 graphs 213 lambdas [0.01, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.99] r [1.0, 1.01, 1.1, 1.25, 1.5, 2.0, 3.0, 5.0, 10.0] part 1 4
+  smallest gain from one more mutant (3.921302282883232e-09, 'F?AFo', 'lambda', 0.99, 'r', 10.0, 'S', 63, 'v', 6)
+  smallest gain from the next r (4.063823660915844e-07, 'F?AFo', 'lambda', 0.99, 'r', 5.0, 10.0, 'S', 63)
+  largest error estimate 1.87e-13  differences not above twice the error estimate: 0
+n 7 graphs 213 lambdas [0.01, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.99] r [1.0, 1.01, 1.1, 1.25, 1.5, 2.0, 3.0, 5.0, 10.0] part 2 4
+  smallest gain from one more mutant (3.2805803629187835e-09, 'F?AFw', 'lambda', 0.99, 'r', 10.0, 'S', 63, 'v', 6)
+  smallest gain from the next r (3.720185288713651e-07, 'F?AFw', 'lambda', 0.99, 'r', 5.0, 10.0, 'S', 63)
+  largest error estimate 1.92e-13  differences not above twice the error estimate: 0
+n 7 graphs 213 lambdas [0.01, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.99] r [1.0, 1.01, 1.1, 1.25, 1.5, 2.0, 3.0, 5.0, 10.0] part 3 4
+  smallest gain from one more mutant (7.549676217522006e-09, 'F?BFw', 'lambda', 0.99, 'r', 10.0, 'S', 63, 'v', 6)
+  smallest gain from the next r (7.686462594191923e-07, 'F?BFw', 'lambda', 0.99, 'r', 5.0, 10.0, 'S', 63)
+  largest error estimate 1.8e-13  differences not above twice the error estimate: 0
+n 8 graphs 2780 lambdas [0.01, 0.25, 0.5, 0.75, 0.99] r [1.0, 1.1, 1.5, 3.0, 10.0] part 0 4
+  smallest gain from one more mutant (2.1596613386520858e-11, 'G???F{', 'lambda', 0.99, 'r', 10.0, 'S', 127, 'v', 7)
+  smallest gain from the next r (9.504095100920651e-07, 'G???F{', 'lambda', 0.99, 'r', 3.0, 10.0, 'S', 127)
+  largest error estimate 4.55e-13  differences not above twice the error estimate: 0
+n 8 graphs 2779 lambdas [0.01, 0.25, 0.5, 0.75, 0.99] r [1.0, 1.1, 1.5, 3.0, 10.0] part 1 4
+  smallest gain from one more mutant (8.393696848685295e-11, 'G??CFw', 'lambda', 0.99, 'r', 10.0, 'S', 127, 'v', 7)
+  smallest gain from the next r (2.1953969475685398e-06, 'G??CFw', 'lambda', 0.99, 'r', 3.0, 10.0, 'S', 127)
+  largest error estimate 5.6e-13  differences not above twice the error estimate: 0
+n 8 graphs 2779 lambdas [0.01, 0.25, 0.5, 0.75, 0.99] r [1.0, 1.1, 1.5, 3.0, 10.0] part 2 4
+  smallest gain from one more mutant (7.228961873551043e-11, 'G??CF{', 'lambda', 0.99, 'r', 10.0, 'S', 127, 'v', 7)
+  smallest gain from the next r (2.1661364786318416e-06, 'G??CF{', 'lambda', 0.99, 'r', 3.0, 10.0, 'S', 127)
+  largest error estimate 4.01e-13  differences not above twice the error estimate: 0
+n 8 graphs 2779 lambdas [0.01, 0.25, 0.5, 0.75, 0.99] r [1.0, 1.1, 1.5, 3.0, 10.0] part 3 4
+  smallest gain from one more mutant (1.7005075125808844e-10, 'G??EF{', 'lambda', 0.99, 'r', 10.0, 'S', 127, 'v', 7)
+  smallest gain from the next r (3.8134603452810723e-06, 'G??EF{', 'lambda', 0.99, 'r', 3.0, 10.0, 'S', 127)
+  largest error estimate 4.02e-13  differences not above twice the error estimate: 0
